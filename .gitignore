@@ -1,0 +1,15 @@
+node_modules/
+_tmp/
+__pycache__/
+*.pyc
+_*.js
+_*.png
+_*.txt
+.DS_Store
+Thumbs.db
+
+# 上一版遗留：含个人资料，最终匿名版不再引用
+03-应用/data.js
+03-应用/data-jds-raw*.js
+03-应用/OfferLab-preview-updated.html
+02-素材/陈铎文_详细简历_母版.md

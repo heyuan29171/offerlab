@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OfferLab · 视觉方案</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ═══ 字体：思源宋（可变 200-900）+ 思源黑（可变）+ JetBrains Mono ═══ */
+:root{
+  --serif:"Noto Serif SC Variable","Noto Serif SC",Georgia,serif;
+  --sans:"Noto Sans SC Variable","Noto Sans SC","PingFang SC",sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 1;overflow:hidden;background:var(--canvas);color:var(--ink)}
+
+/* ═══ 三套配色：全部深紫族，次色一律蓝青，不用红绿 ═══ */
+/* P1 靛紫 + 天青 */
+body[data-v="p1"]{
+  --canvas:#0F0B1E; --s1:#171130; --s2:#1E1740; --s3:#271E52;
+  --hair:#2B2350; --hair2:#3D3470;
+  --ink:#F3F0FF; --mute:#C0B8E0; --sub:#8E84B8; --ter:#615A88;
+  --accent:#5B8CFF; --hot:#FFD166;
+}
+/* P2 深紫 + 蜜黄（你选的紫，次色换黄） */
+body[data-v="p2"]{
+  --canvas:#100D24; --s1:#171334; --s2:#1F1A45; --s3:#282159;
+  --hair:#2A2456; --hair2:#3B3476;
+  --ink:#F5F2FF; --mute:#C4BCE3; --sub:#8F87BB; --ter:#625B8C;
+  --accent:#F2C14E; --hot:#7FA6FF;
+}
+/* P3 极深紫 + 冰蓝 */
+body[data-v="p3"]{
+  --canvas:#0B0816; --s1:#12101F; --s2:#18152B; --s3:#201C38;
+  --hair:#221E3A; --hair2:#332C52;
+  --ink:#F2F0FA; --mute:#B4AECE; --sub:#7E7899; --ter:#565274;
+  --accent:#8ECAE6; --hot:#C7B9FF;
+}
+
+.view{display:none;height:100%;overflow-y:auto;background:var(--canvas)}
+.view.on{display:block}
+.shell{display:flex;height:100%}
+
+/* ═══ 侧栏：更窄，只留项目符号 ═══ */
+.rail{width:76px;flex-shrink:0;border-right:1px solid var(--hair);
+  display:flex;flex-direction:column;align-items:center;padding:26px 0;gap:4px;height:100vh}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);display:flex;
+  align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;
+  font-size:17px;color:var(--canvas);margin-bottom:26px;letter-spacing:-.02em}
+.rt{width:42px;height:38px;border-radius:8px;border:none;background:none;color:var(--ter);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.13s;
+  font-family:var(--mono);font-size:10px;font-weight:500}
+.rt:hover{background:var(--s2);color:var(--ink)}
+.rt.on{background:var(--s3);color:var(--accent)}
+.rt svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.9;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:880px){.rail{display:none}}
+
+/* ═══ 主区：大留白，单列宽排版 ═══ */
+.main{flex:1;min-width:0;overflow-y:auto;padding:52px 64px 140px;max-width:1080px}
+@media(max-width:1100px){.main{padding:34px 30px 120px}}
+
+/* ═══ 页头：字大、字粗、间距松 ═══ */
+.head{margin-bottom:64px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+h1{font-family:var(--serif);font-weight:800;font-size:76px;line-height:1.1;
+  letter-spacing:-.01em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-family:var(--sans);font-weight:400;font-size:19px;line-height:1.85;
+  color:var(--mute);margin-top:30px;max-width:620px}
+
+/* ═══ 大数字行 ═══ */
+.nums{display:flex;gap:0;margin-top:64px;padding-top:38px;border-top:1px solid var(--hair2)}
+.num{padding-right:56px;margin-right:56px;border-right:1px solid var(--hair)}
+.num:last-child{border-right:none;margin-right:0;padding-right:0}
+.num .v{font-family:var(--mono);font-weight:600;font-size:46px;line-height:1;
+  letter-spacing:-.04em;color:var(--ink)}
+.num .v.a{color:var(--accent)}
+.num .k{font-family:var(--sans);font-size:13px;color:var(--sub);margin-top:12px}
+
+/* ═══ 区块标题 ═══ */
+.sec{margin:76px 0 30px;display:flex;align-items:baseline;gap:16px}
+.sec h2{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:-.005em;color:var(--ink)}
+.sec .hint{font-family:var(--sans);font-size:13px;color:var(--ter);margin-left:auto}
+
+/* ═══ JD 行：不用卡片，用分隔线 ═══ */
+.row{display:flex;align-items:center;gap:24px;padding:30px 0;border-bottom:1px solid var(--hair);
+  cursor:pointer;transition:.13s;position:relative}
+.row:hover{padding-left:12px}
+.row::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:2px;
+  background:var(--accent);opacity:0;transition:.13s;border-radius:1px}
+.row:hover::before{opacity:1}
+.row-body{flex:1;min-width:0}
+.row h3{font-family:var(--serif);font-weight:800;font-size:22px;line-height:1.35;
+  color:var(--ink);margin-bottom:7px;letter-spacing:-.005em}
+.row .meta{font-family:var(--mono);font-size:11.5px;color:var(--ter);letter-spacing:.02em}
+.row .meta b{color:var(--sub);font-weight:500}
+.row-score{text-align:right;flex-shrink:0;padding-left:16px}
+.row-score .n{font-family:var(--mono);font-weight:600;font-size:40px;line-height:1;
+  letter-spacing:-.045em;color:var(--ink)}
+.row-score .n.a{color:var(--accent)}
+.row-score .t{font-family:var(--sans);font-size:12px;color:var(--sub);margin-top:7px}
+
+/* ═══ 缺口块：大字号，多留白 ═══ */
+.gap{padding:30px 0;border-bottom:1px solid var(--hair)}
+.gap:last-child{border-bottom:none}
+.gap-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gap-top .nm{font-family:var(--serif);font-weight:800;font-size:26px;color:var(--ink);
+  letter-spacing:-.01em}
+.gap-top .cnt{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--hot);
+  padding:3px 9px;border:1px solid currentColor;border-radius:3px;opacity:.9}
+.gap-top .dd{font-family:var(--mono);font-size:13px;color:var(--ter);margin-left:auto}
+.gap .now{font-size:15.5px;color:var(--mute);line-height:1.8;margin-bottom:12px}
+.gap .do{font-size:15.5px;color:var(--ink);line-height:1.8;
+  padding-left:20px;border-left:2px solid var(--accent)}
+.gap .do b{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px}
+
+/* ═══ 切换条 ═══ */
+.sw{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:99;
+  display:flex;align-items:center;background:rgba(18,14,36,.94);backdrop-filter:blur(18px);
+  border:1px solid #3d3570;border-radius:999px;padding:6px 8px;
+  box-shadow:0 16px 50px rgba(0,0,0,.6)}
+.sw button{background:none;border:none;color:#b8b0dc;cursor:pointer;padding:7px 12px;
+  border-radius:999px;font-family:var(--mono);font-size:13px;transition:.12s}
+.sw button:hover{background:rgba(255,255,255,.09);color:#fff}
+.sw .lb{font-family:var(--mono);font-size:11.5px;color:#fff;padding:0 14px;
+  min-width:190px;text-align:center;letter-spacing:.02em}
+.sw .lb small{display:block;font-size:9.5px;color:#8a84ad;margin-top:2px;letter-spacing:.05em}
+.sw .dt{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px}
+</style>
+</head>
+<body data-v="p1">
+
+<!-- ══════ P1 靛紫 + 天青 ══════ -->
+<div class="view on" id="v-p1"><div class="shell">
+  <aside class="rail">
+    <div class="mark">O</div>
+    <button class="rt on" title="概览"><svg viewBox="0 0 24 24"><path d="M3 10h18M3 6h18M3 14h18M3 18h10"/></svg></button>
+    <button class="rt" title="逐条对"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.5 1.5L8 5"/></svg></button>
+    <button class="rt" title="缺什么"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg></button>
+    <button class="rt" title="补课表"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+  </aside>
+  <main class="main">
+    <div class="head">
+      <div class="eyebrow">2027 暑期实习 · 五份 JD</div>
+      <h1>五份 JD 摊开，<br>一条一条对。</h1>
+      <p class="lede">我手上没有实习。有的是 24 个竞赛奖、8 个自己做完的项目。问题是这五份 JD 到底卡在哪一条。所以我把它拆成了 51 行。</p>
+      <div class="nums">
+        <div class="num"><div class="v">5</div><div class="k">份 JD</div></div>
+        <div class="num"><div class="v">51</div><div class="k">行要求</div></div>
+        <div class="num"><div class="v a">93</div><div class="k">平均分</div></div>
+        <div class="num"><div class="v">6</div><div class="k">个硬缺口</div></div>
+      </div>
+    </div>
+
+    <div class="sec"><h2>五个岗位</h2><span class="hint">点开看逐条</span></div>
+    <div class="row"><div class="row-body"><h3>后端开发工程师</h3>
+      <div class="meta">字节跳动 · 火山引擎　<b>北京</b>　2027 校招　缺 0 条</div></div>
+      <div class="row-score"><div class="n">100</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>车云通讯软件开发工程师</h3>
+      <div class="meta">赛力斯集团　<b>上海</b>　校招可实习　缺 4 条</div></div>
+      <div class="row-score"><div class="n">97</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>后端开发工程师 · 数据平台</h3>
+      <div class="meta">某数据平台公司　<b>杭州</b>　2027 校招　缺 2 条</div></div>
+      <div class="row-score"><div class="n">93</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>后端开发实习生</h3>
+      <div class="meta">某互联网公司　<b>上海</b>　暑期实习　缺 4 条</div></div>
+      <div class="row-score"><div class="n">91</div><div class="t">补完 Redis 再投</div></div></div>
+
+    <div class="sec"><h2>先补这三样</h2><span class="hint">按必备项压中次数排</span></div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">Redis</span><span class="cnt">必配 3 次</span><span class="dd">3 天</span></div>
+      <div class="now">三份 JD 把它写在必备里。我现在缓存用的是 SQLite 加进程内字典。</div>
+      <div class="do"><b>做法</b>起 Redis 7，把 bps 的会话搬到 Redis，跑 1000 次请求记命中率。</div>
+    </div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">Kafka</span><span class="cnt">必配 2 次</span><span class="dd">5 天</span></div>
+      <div class="now">OCR 任务现在是同步调用，排队就堵。</div>
+      <div class="do"><b>做法</b>单节点 Kafka，OCR 改异步，灌 5000 条压一次积压。</div>
+    </div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">React</span><span class="cnt">必配 1 次</span><span class="dd">10 天</span></div>
+      <div class="now">我写的是小程序原生和 Canvas。React 一次没碰过。</div>
+      <div class="do"><b>做法</b>用 React 把 kuaidong 谱面编辑器重写一页。</div>
+    </div>
+  </main>
+</div></div>
+
+<!-- ══════ P2 深紫 + 蜜黄 ══════ -->
+<div class="view" id="v-p2"><div class="shell">
+  <aside class="rail">
+    <div class="mark">O</div>
+    <button class="rt on" title="概览"><svg viewBox="0 0 24 24"><path d="M3 10h18M3 6h18M3 14h18M3 18h10"/></svg></button>
+    <button class="rt" title="逐条对"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.5 1.5L8 5"/></svg></button>
+    <button class="rt" title="缺什么"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg></button>
+    <button class="rt" title="补课表"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+  </aside>
+  <main class="main">
+    <div class="head">
+      <div class="eyebrow">2027 暑期实习 · 五份 JD</div>
+      <h1>五份 JD 摊开，<br>一条一条对。</h1>
+      <p class="lede">我手上没有实习。有的是 24 个竞赛奖、8 个自己做完的项目。问题是这五份 JD 到底卡在哪一条。所以我把它拆成了 51 行。</p>
+      <div class="nums">
+        <div class="num"><div class="v">5</div><div class="k">份 JD</div></div>
+        <div class="num"><div class="v">51</div><div class="k">行要求</div></div>
+        <div class="num"><div class="v a">93</div><div class="k">平均分</div></div>
+        <div class="num"><div class="v">6</div><div class="k">个硬缺口</div></div>
+      </div>
+    </div>
+    <div class="sec"><h2>五个岗位</h2><span class="hint">点开看逐条</span></div>
+    <div class="row"><div class="row-body"><h3>后端开发工程师</h3>
+      <div class="meta">字节跳动 · 火山引擎　<b>北京</b>　2027 校招　缺 0 条</div></div>
+      <div class="row-score"><div class="n">100</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>车云通讯软件开发工程师</h3>
+      <div class="meta">赛力斯集团　<b>上海</b>　校招可实习　缺 4 条</div></div>
+      <div class="row-score"><div class="n">97</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>后端开发工程师 · 数据平台</h3>
+      <div class="meta">某数据平台公司　<b>杭州</b>　2027 校招　缺 2 条</div></div>
+      <div class="row-score"><div class="n a">93</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>后端开发实习生</h3>
+      <div class="meta">某互联网公司　<b>上海</b>　暑期实习　缺 4 条</div></div>
+      <div class="row-score"><div class="n">91</div><div class="t">补完 Redis 再投</div></div></div>
+    <div class="sec"><h2>先补这三样</h2><span class="hint">按必备项压中次数排</span></div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">Redis</span><span class="cnt">必配 3 次</span><span class="dd">3 天</span></div>
+      <div class="now">三份 JD 把它写在必备里。我现在缓存用的是 SQLite 加进程内字典。</div>
+      <div class="do"><b>做法</b>起 Redis 7，把 bps 的会话搬到 Redis，跑 1000 次请求记命中率。</div>
+    </div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">Kafka</span><span class="cnt">必配 2 次</span><span class="dd">5 天</span></div>
+      <div class="now">OCR 任务现在是同步调用，排队就堵。</div>
+      <div class="do"><b>做法</b>单节点 Kafka，OCR 改异步，灌 5000 条压一次积压。</div>
+    </div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">React</span><span class="cnt">必配 1 次</span><span class="dd">10 天</span></div>
+      <div class="now">我写的是小程序原生和 Canvas。React 一次没碰过。</div>
+      <div class="do"><b>做法</b>用 React 把 kuaidong 谱面编辑器重写一页。</div>
+    </div>
+  </main>
+</div></div>
+
+<!-- ══════ P3 极深 + 冰蓝 ══════ -->
+<div class="view" id="v-p3"><div class="shell">
+  <aside class="rail">
+    <div class="mark">O</div>
+    <button class="rt on" title="概览"><svg viewBox="0 0 24 24"><path d="M3 10h18M3 6h18M3 14h18M3 18h10"/></svg></button>
+    <button class="rt" title="逐条对"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.5 1.5L8 5"/></svg></button>
+    <button class="rt" title="缺什么"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg></button>
+    <button class="rt" title="补课表"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+  </aside>
+  <main class="main">
+    <div class="head">
+      <div class="eyebrow">2027 暑期实习 · 五份 JD</div>
+      <h1>五份 JD 摊开，<br>一条一条对。</h1>
+      <p class="lede">我手上没有实习。有的是 24 个竞赛奖、8 个自己做完的项目。问题是这五份 JD 到底卡在哪一条。所以我把它拆成了 51 行。</p>
+      <div class="nums">
+        <div class="num"><div class="v">5</div><div class="k">份 JD</div></div>
+        <div class="num"><div class="v">51</div><div class="k">行要求</div></div>
+        <div class="num"><div class="v a">93</div><div class="k">平均分</div></div>
+        <div class="num"><div class="v">6</div><div class="k">个硬缺口</div></div>
+      </div>
+    </div>
+    <div class="sec"><h2>五个岗位</h2><span class="hint">点开看逐条</span></div>
+    <div class="row"><div class="row-body"><h3>后端开发工程师</h3>
+      <div class="meta">字节跳动 · 火山引擎　<b>北京</b>　2027 校招　缺 0 条</div></div>
+      <div class="row-score"><div class="n">100</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>车云通讯软件开发工程师</h3>
+      <div class="meta">赛力斯集团　<b>上海</b>　校招可实习　缺 4 条</div></div>
+      <div class="row-score"><div class="n">97</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>后端开发工程师 · 数据平台</h3>
+      <div class="meta">某数据平台公司　<b>杭州</b>　2027 校招　缺 2 条</div></div>
+      <div class="row-score"><div class="n">93</div><div class="t">直接投</div></div></div>
+    <div class="row"><div class="row-body"><h3>后端开发实习生</h3>
+      <div class="meta">某互联网公司　<b>上海</b>　暑期实习　缺 4 条</div></div>
+      <div class="row-score"><div class="n">91</div><div class="t">补完 Redis 再投</div></div></div>
+    <div class="sec"><h2>先补这三样</h2><span class="hint">按必备项压中次数排</span></div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">Redis</span><span class="cnt">必配 3 次</span><span class="dd">3 天</span></div>
+      <div class="now">三份 JD 把它写在必备里。我现在缓存用的是 SQLite 加进程内字典。</div>
+      <div class="do"><b>做法</b>起 Redis 7，把 bps 的会话搬到 Redis，跑 1000 次请求记命中率。</div>
+    </div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">Kafka</span><span class="cnt">必配 2 次</span><span class="dd">5 天</span></div>
+      <div class="now">OCR 任务现在是同步调用，排队就堵。</div>
+      <div class="do"><b>做法</b>单节点 Kafka，OCR 改异步，灌 5000 条压一次积压。</div>
+    </div>
+    <div class="gap">
+      <div class="gap-top"><span class="nm">React</span><span class="cnt">必配 1 次</span><span class="dd">10 天</span></div>
+      <div class="now">我写的是小程序原生和 Canvas。React 一次没碰过。</div>
+      <div class="do"><b>做法</b>用 React 把 kuaidong 谱面编辑器重写一页。</div>
+    </div>
+  </main>
+</div></div>
+
+<div class="sw">
+  <button id="prev">←</button>
+  <div class="lb"><span><span class="dt" id="dt"></span><span id="nm">靛紫 + 天青</span></span><small id="ds">#0F0B1E · #5B8CFF</small></div>
+  <button id="next">→</button>
+</div>
+
+<script>
+const V={p1:{n:"靛紫 + 天青",d:"#0F0B1E · #5B8CFF",c:"#5B8CFF"},
+         p2:{n:"深紫 + 蜜黄",d:"#100D24 · #F2C14E",c:"#F2C14E"},
+         p3:{n:"极深 + 冰蓝",d:"#0B0816 · #8ECAE6",c:"#8ECAE6"}};
+const K=["p1","p2","p3"];
+let cur=new URLSearchParams(location.search).get("v")||"p1";
+if(!V[cur])cur="p1";
+function apply(k){
+  cur=k;document.body.dataset.v=k;
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));
+  document.getElementById("nm").textContent=V[k].n;
+  document.getElementById("ds").textContent=V[k].d;
+  document.getElementById("dt").style.background=V[k].c;
+  const u=new URL(location.href);u.searchParams.set("v",k);history.replaceState(null,"",u);
+}
+function step(d){const i=K.indexOf(cur);apply(K[(i+d+K.length)%K.length]);}
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{
+  const t=e.target.tagName;
+  if(t==="INPUT"||t==="TEXTAREA"||e.target.isContentEditable)return;
+  if(e.key==="ArrowLeft"){step(-1);e.preventDefault();}
+  if(e.key==="ArrowRight"){step(1);e.preventDefault();}
+});
+apply(cur);
+</script>
+</body>
+</html>
