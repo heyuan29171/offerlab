@@ -1,0 +1,90 @@
+name: OfferLab daily catalogue
+on:
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Refresh public listings before deployment
+        type: boolean
+        default: true
+  schedule:
+    - cron: '0 0 * * *'
+
+concurrency:
+  group: offerlab-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      APP: 03-应用
+      REFRESH: ${{ github.event_name == 'schedule' || inputs.refresh }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: google-chrome --version
+      - run: python tests/storage.py
+      - if: env.REFRESH == 'true'
+        run: python tools/refresh.py
+      - name: Build, check filters and stage only the standalone page
+        run: |
+          python "$APP/build.py" --pages _site
+          python tests/public_smoke.py _site/index.html
+          cp "$APP/jobs.js" catalogue.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.REFRESH == 'true'
+        with:
+          name: public-catalogue
+          path: catalogue.txt
+          retention-days: 2
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+  save:
+    if: github.event_name == 'schedule' || inputs.refresh
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-catalogue
+          path: _catalogue
+      - name: Save only verified public catalogue changes
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp _catalogue/catalogue.txt '03-应用/jobs.js'
+          python '03-应用/build.py'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '03-应用/jobs.js' '03-应用/OfferLab-Contest.html'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh OfferLab public vacancies'
+            git push origin HEAD:master
+          fi
+  deploy:
+    if: always() && needs.build.result == 'success' && (needs.save.result == 'success' || needs.save.result == 'skipped')
+    needs: [build, save]
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

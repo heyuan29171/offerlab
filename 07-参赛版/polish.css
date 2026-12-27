@@ -1,0 +1,75 @@
+dialog:modal{margin:auto;inset:0}
+body:has(dialog[open]){overflow:hidden}
+#cv-dialog{margin:auto;inset:0;max-height:88dvh;scrollbar-gutter:stable;box-shadow:0 26px 90px #09133840}
+#cv-dialog header{border-bottom:1px solid #e6e9ef;padding:18px 24px}
+#cv-dialog footer{justify-content:flex-end;gap:12px;padding:16px 0}
+#cv-dialog footer output:empty{display:none}
+#cv-dialog #cv-remove{order:-1;color:#a03535;background:white;margin-right:auto}
+#cv-dialog #cv-reuse{background:var(--accent);color:white}
+#cv-dialog .cv-doc p{line-height:1.85;color:#39445b}
+#cv-dialog details{border-top:1px solid var(--hair);padding-top:13px}
+#cv-dialog .cv-diff{margin-top:10px}
+#cv-dialog .cv-job{border-left:3px solid var(--accent);padding:14px 18px}
+#page-discover .tools button,#page-discover .tools select{max-width:100%;white-space:nowrap}
+#page-discover .tools{margin-bottom:14px}
+.fine-filters,.flow-bar,.cv-design,.flow-nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 17px;font-size:13px}
+.fine-filters label,.cv-design label{display:flex;align-items:center;gap:8px;color:var(--sub)}
+.fine-filters input[type=number]{width:82px;background:white;padding:8px;border-radius:8px;border:1px solid var(--hair2);font:inherit}
+.fine-filters input{accent-color:var(--accent)}
+.fine-filters #save-search{margin-left:auto}
+#page-discover .fine-filters button,#page-discover .fine-filters select{height:35px;font-size:13px}
+#page-discover #recall-search[hidden]{display:none}
+.flow-bar button,.flow-nav button,.cv-design button,.cv-design select,.flow-track select,.flow-item button,.flow-item select{font:inherit;background:white;border:1px solid var(--hair2);border-radius:9px;padding:8px 12px;color:var(--ink);cursor:pointer}
+.flow-bar button[aria-pressed=true],.cv-design button[aria-pressed=true]{background:#263fbb;border-color:#263fbb;color:white}
+.flow-bar small{margin-left:auto;font-size:13px;color:var(--sub)}
+.flow-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(226px,25%);gap:12px;overflow-x:auto;align-items:stretch;padding-bottom:14px;scroll-snap-type:x proximity}
+.flow-col{background:#f4f6fa;border:1px solid #e8ecf3;padding:12px 10px;min-height:210px;border-radius:14px;scroll-snap-align:start}
+.flow-col.dragging{box-shadow:inset 0 0 0 2px var(--accent)}
+.flow-col h4{display:flex;align-items:center;gap:9px;font-size:14px;margin:2px 3px 14px}
+.flow-col h4:before{content:'';background:var(--mark);height:9px;width:9px;border-radius:50%}
+.flow-col h4 small{margin-left:auto}
+.flow-item{padding:14px;background:white;border-radius:11px;border:1px solid #e0e5ef;margin-bottom:10px;box-shadow:0 2px 4px #16274405;overflow-wrap:anywhere;font-size:13px}
+.flow-item b,.flow-item strong{display:block}
+.flow-item strong{font-size:15px;line-height:1.55;margin:5px 0}
+.flow-item p,.flow-col small,.flow-caption{font-size:13px;color:var(--sub);white-space:pre-wrap}
+.flow-item .flow-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.flow-item button,.flow-item select{padding:5px 8px;font-size:12px;max-width:100%}
+.flow-item .flow-event{border:none;color:var(--accent);background:#eef1ff}
+.flow-item .late{color:#ad4016;background:#fff0e9}
+.flow-nav{justify-content:space-between}
+.flow-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:15px}
+.flow-grid>*{text-align:center;border-radius:8px;padding:6px 0;min-width:0}
+.flow-grid button{display:grid;justify-items:center;font-size:14px;background:#f6f8fc;cursor:pointer;border:1px solid transparent;color:var(--ink)}
+.flow-grid button small{font-size:11px;color:#384bb1;min-height:15px}
+.flow-grid button.today{border-color:#4557bc}
+.flow-grid button[aria-pressed=true]{background:#354dbc;color:white}
+.flow-grid button[aria-pressed=true] small{color:white}
+.flow-grid button:hover{border-color:#445bc8}
+.flow-track{display:grid;gap:12px}
+.flow-track input,.flow-track textarea{width:100%;min-width:0}
+.flow-track textarea{font:inherit;border:1px solid var(--hair2);border-radius:9px;padding:10px}
+#cv-dialog .flow-track label{margin:0}
+.cv-design{border:1px solid var(--hair2);border-radius:12px;padding:12px;background:white}
+.cv-design .cv-move{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cv-design .cv-move:empty{display:none}
+.cv-move span{display:inline-flex;gap:5px;align-items:center;border-radius:7px;background:#f0f3fa;padding:4px 6px;cursor:grab}
+.cv-move button{padding:0 4px;border:0;background:transparent;color:var(--accent)}
+#resume-paper[data-theme=ink] .cv-content h2{color:#264d91;border:0;border-left:3px solid currentColor;padding-left:9px}
+#resume-paper[data-theme=ink] .rs-head{border-bottom:2px solid #264d91;padding-bottom:12px}
+#resume-paper[data-theme=classic]{font-family:Georgia,"Songti SC","SimSun",serif}
+#resume-paper[data-theme=classic] .rs-head-l{text-align:center;flex:1}
+#resume-paper[data-theme=classic] .rs-head-l h1{text-align:center!important}
+#resume-paper[data-theme=classic] .cv-content h2{letter-spacing:.12em;border-bottom:2px solid #252833}
+#resume-paper[data-tight=yes] .cv-content p{margin:2px 0!important;font-size:13px!important;line-height:1.45!important}
+#resume-paper[data-tight=yes] .cv-content h2,#resume-paper[data-tight=yes] .cv-content h3{margin:7px 0 2px!important}
+#resume-paper .cv-content :is(h2,h3){break-after:avoid}
+#resume-paper .cv-content p{break-inside:avoid}
+@media print{#resume-paper[data-theme=ink] .cv-content h2{color:#264d91!important}}
+@media(max-width:640px){#cv-dialog{width:96vw;max-height:94dvh;scrollbar-gutter:auto}#cv-dialog footer{gap:6px}#cv-dialog footer .btn{font-size:12px;padding:9px}#cv-dialog header{padding:14px}.flow-rail{grid-auto-columns:85%}.flow-bar small{margin-left:0}.cv-design{gap:5px}.fine-filters #save-search{margin-left:0}}
+
+#ledger[hidden]{display:none!important}
+
+#resume-tabs .btn{white-space:normal;text-align:left;overflow-wrap:anywhere}
+#quick input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+#kind{scroll-margin-top:30px}
+@media(max-width:720px){#page-ledger .hd{flex-wrap:wrap}#page-ledger .card:has(#ledger){overflow-x:auto}#page-ledger .flow-actions select{min-width:70px}#page-ledger .flow-bar{position:sticky;left:0}}

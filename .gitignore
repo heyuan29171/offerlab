@@ -1,0 +1,36 @@
+node_modules/
+_tmp/
+__pycache__/
+*.pyc
+_*.js
+_*.png
+_*.txt
+.DS_Store
+Thumbs.db
+
+# 上一版遗留：含个人资料，最终匿名版不再引用
+03-应用/data.js
+03-应用/data-jds-raw*.js
+03-应用/OfferLab-preview-updated.html
+02-素材/*简历*
+02-素材/*母版*
+02-素材/*个人*
+02-素材/*.lnk
+02-素材/*.docx
+02-素材/*.pdf
+
+# Local exports and Pages staging
+OfferLab-space-*.json
+OfferLab-profile*.json
+OfferLab-projects*.json
+OfferLab-jobs*.json
+_site/
+
+# Keep local profiles, form captures and editor sidecars out of public releases.
+*.miora
+*.lnk
+**/*_详细简历*.md
+03-应用/*preview*updated*.html
+06-投稿/投稿表单-*.png
+06-投稿/提交后*.png
+06-投稿/提交结果*.png

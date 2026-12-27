@@ -1,0 +1,141 @@
+/* OfferLab · 简历纸张样式
+   作用域：.rs-wrap（工具条）/ .resume（纸张）。
+   屏幕：深色界面里的白纸卡片；打印：只留一张 A4，纯白底黑字。 */
+
+/* ---------- 工具条（只在屏幕上出现） ---------- */
+.rs-wrap{max-width:880px;margin:0 auto}
+.rs-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:0 0 12px;padding:10px 14px;border-radius:var(--radius);background:var(--s1);
+  border:1px solid var(--hair);font-family:var(--sans)}
+.rs-bar-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.rs-bar-l b{font-size:13.5px;color:var(--ink);letter-spacing:.02em}
+.rs-bar-r{display:flex;gap:8px;flex-wrap:wrap}
+.rs-badge{font-size:11.5px;padding:2px 8px;border-radius:99px;background:rgba(242,193,78,.14);
+  color:var(--accent);border:1px solid rgba(242,193,78,.35);font-family:var(--mono)}
+.rs-dim{font-size:11.5px;color:var(--sub)}
+.rs-tabscore{display:inline-block;margin-left:7px;padding:0 6px;border-radius:99px;
+  background:rgba(255,255,255,.08);color:var(--mute);font-size:10.5px;font-family:var(--mono)}
+.btn.pri .rs-tabscore{background:rgba(0,0,0,.16);color:#3A3000}
+
+/* 岗位选择器（49 份 JD 时不铺按钮） */
+.rs-pick{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:10px}
+.rs-pick-k{font-size:13px;color:var(--sub);flex:0 0 auto}
+.rs-pick-sel{flex:1 1 auto;min-width:0;background:var(--s2);border:1px solid var(--hair2);
+  color:var(--ink);padding:8px 11px;border-radius:4px;font-family:inherit;font-size:13px;outline:none}
+.rs-pick-sel:focus{border-color:var(--accent)}
+@media print{.rs-pick{display:none !important}}
+
+/* ---------- 纸张 ---------- */
+.rs-wrap .resume{margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+
+/* 头部：左文字块，右照片 */
+.resume .rs-head{display:flex;align-items:flex-start;gap:18px}
+.resume .rs-head-l{flex:1 1 auto;min-width:0}
+.resume .rs-head h1{text-align:left;margin:0 0 6px;font-size:20pt;line-height:1.25}
+.resume .rs-contact{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:0;
+  font-family:var(--sans);font-size:11.5px;line-height:1.65;
+  color:#3a3550;margin-bottom:4px}
+.resume .rs-contact span{white-space:nowrap}
+/* 用 id 前缀压过 index.html 里的 .resume h1 居中 */
+#resume-out .resume .rs-head h1{text-align:left}
+.resume .rs-line{font-family:var(--sans);font-size:11.5px;line-height:1.65;color:#3a3550;margin-bottom:2px}
+
+/* 照片位：90×120 虚线框，上传后换成实图 */
+.resume .rs-photo{flex:0 0 auto;width:90px;height:120px;border:1px dashed #b3adc6;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  cursor:pointer;background:#fbfafd;font-family:var(--sans);font-size:9.5px;line-height:1.5;
+  padding:0 4px;color:#8b84a3}
+.resume .rs-photo:hover{border-color:#7f66ff;color:#5b45c8}
+.resume .rs-photo.has{border-style:solid;border-color:#ddd8e6;background:#fff}
+.resume .rs-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.resume .rs-file{display:none}
+
+/* 区块与行 */
+.resume .rs-block{margin-bottom:9px}
+/* 用 id 前缀压过 index.html 里的 .resume .rsec */
+#resume-out .resume .rsec{margin:13px 0 6px}
+.resume .rs-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.resume .rs-role{color:#5c5670;font-weight:500}
+.resume .rs-proj{margin:0 0 7px;page-break-inside:avoid;break-inside:avoid}
+.resume .rs-notes{margin-top:5px;padding:5px 9px;border-left:2px solid #dcd6e8;background:#faf9fd}
+.resume .rs-notes ul{margin:2px 0 0 16px}
+.resume .rs-notes .rmeta{margin-bottom:1px}
+
+/* 编辑态：只给一点虚线提示，不改变版式 */
+.resume [contenteditable]:focus{outline:1px dashed rgba(127,102,255,.65);outline-offset:2px;
+  background:rgba(127,102,255,.055)}
+
+/* ---------- 打印：整页只输出这一张纸 ---------- */
+@page{size:A4;margin:15mm 18mm}
+
+@media print{
+  /* 底色一律白，界面装饰全部去掉 */
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+
+  /* 侧栏、顶部导航、目录、弹层都不进打印；只留主区 */
+  .app{display:block !important;min-height:0 !important}
+  .side, .topnav, .nav, .toc, #toc{display:none !important}
+  body > *:not(.app){display:none !important}
+  main.main{display:block !important;position:static !important;margin:0 !important;
+    padding:0 !important;max-width:none !important;width:auto !important;background:#fff !important}
+
+  /* main 里只留简历页，页内只留纸张 */
+  .main > .page{display:none !important}
+  .main > #page-resume{display:block !important}
+  #page-resume > .hd, #page-resume > .card{display:none !important}
+
+  /* 工具条、提示、上传控件不出现在纸上 */
+  .rs-bar, .rs-bar *, .hint, .no-print, .rs-file{display:none !important}
+  .rs-wrap{max-width:none !important;margin:0 !important}
+
+  .resume{background:#fff !important;color:#000 !important;box-shadow:none !important;
+    border-radius:0 !important;padding:0 !important;margin:0 !important;
+    max-width:none !important;width:auto !important;
+    font-size:10.5pt;line-height:1.5;font-family:"Noto Serif SC Variable","Noto Serif SC",serif;
+    -webkit-print-color-adjust:economy;print-color-adjust:economy}
+  .resume *{color:#000 !important;box-shadow:none !important}
+
+  /* 字号：姓名 20pt、小标题 13pt、正文 10.5pt */
+  .resume h1, .resume .rs-head h1{font-size:20pt !important;margin:0 0 4pt !important;
+    text-align:left !important;line-height:1.2 !important}
+  .resume .rsec{font-size:13pt !important;border-bottom:1pt solid #000 !important;
+    padding-bottom:2pt !important;margin:8pt 0 4pt !important;letter-spacing:.08em;
+    page-break-after:avoid;break-after:avoid}
+  .resume .rs-contact, .resume .rs-line, .resume .rmeta{font-size:10pt !important;line-height:1.5 !important}
+  .resume .rs-proj, .resume .rs-notes, .resume .rs-head{
+    page-break-inside:avoid;break-inside:avoid}
+  .resume ul{margin:0 0 0 14pt !important;padding:0 !important}
+  .resume li{margin-bottom:1.5pt !important}
+
+  /* 编辑提示、浅底、虚线框都不进打印 */
+  .resume [contenteditable]{outline:none !important;background:none !important}
+  .resume [contenteditable]:focus{outline:none !important;background:none !important}
+  .resume .rs-notes{background:none !important;border-left:1pt solid #999 !important;
+    padding-left:6pt !important}
+  .resume .rs-photo{border:1pt solid #ccc !important;background:#fff !important}
+  .resume .rs-photo.is-empty{visibility:hidden}
+  .resume .rs-head{gap:12pt !important}
+  /* 打印时不要出现链接后缀和拼写波浪线 */
+  .resume a{text-decoration:none !important;color:#000 !important}
+  .resume a[href]::after{content:"" !important}
+}
+
+.cv-state{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:13px;margin:14px 2px 18px}
+#cv-dialog{width:min(730px,94vw);max-height:86vh;box-sizing:border-box;border:0;border-radius:18px;background:var(--s1,#fff);color:var(--ink);padding:0;box-shadow:0 22px 80px #17244136;overscroll-behavior:contain}
+#cv-dialog::backdrop{background:#17244066;backdrop-filter:blur(4px)}
+#cv-dialog header,#cv-dialog footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:white;position:sticky;top:0;padding:16px 24px;border-bottom:1px solid var(--hair);z-index:1}
+#cv-dialog footer{bottom:0;padding:14px 0;border-top:1px solid var(--hair);border-bottom:0}
+#cv-dialog .cv-pane{padding:18px clamp(16px,3vw,28px) 6px;overflow-wrap:anywhere;font-size:14px;line-height:1.75}
+#cv-dialog h3,#cv-dialog p{margin:4px 0}
+#cv-dialog details,#cv-dialog label{display:block;margin:16px 0}
+#cv-dialog summary{cursor:pointer;color:var(--accent);font-weight:600}
+#cv-dialog input,#cv-dialog select{font:inherit;display:block;width:100%;border:1px solid var(--hair2);padding:8px 12px;border-radius:9px;margin-top:6px;box-sizing:border-box}
+#cv-dialog .cv-job,#cv-dialog .cv-row{display:block;background:#f2f5ff;border-radius:12px;color:#25335b;padding:14px 18px;margin:14px 0;text-align:left}
+#cv-dialog .cv-row{cursor:pointer;width:100%;background:white;border:1px solid var(--hair2);font:inherit;overflow-wrap:anywhere;white-space:normal}
+#cv-dialog .cv-row:hover{border-color:var(--accent);background:#f7f8ff}
+#cv-dialog small{display:block;color:var(--sub);margin-top:6px}
+#cv-dialog .cv-doc{border:1px solid var(--hair2);border-radius:12px;padding:20px;margin:12px 0;white-space:pre-wrap}
+#cv-dialog .cv-doc h4{margin:16px 0 5px;color:#304176}
+#cv-dialog .cv-warn,#cv-dialog .cv-new{background:#fff5eb;color:#884212;padding:8px 12px;border-radius:7px}
+#cv-dialog .cv-new{background:#e7f8f1;color:#096048}
+@media print{.mode-notice,#cv-dialog,.no-print{display:none!important}}
